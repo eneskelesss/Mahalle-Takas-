@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mahalle Takas — Profesyonel Komşu Takas Platformu & Yönetim Paneli</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- =========================================================
+       VIEW 1: PUBLIC WEBSITE (ANA SİTE)
+       ========================================================= -->
+  <div id="public-view">
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="#/">
+          <span class="brand-icon" aria-hidden="true">🏘️</span>
+          <span>
+            <span class="brand-text">Mahalle Takas</span>
+            <span class="brand-sub">Komşularla Güvenli Takas Ağı</span>
+          </span>
+        </a>
+
+        <nav class="header-nav" aria-label="Ana menü">
+          <a class="nav-link" href="#ilanlar" id="nav-ilanlar">İlanlar <span class="header-badge" id="header-active-count">0</span></a>
+          <a class="nav-link" href="#nasil-calisir" id="nav-nasil">Nasıl Çalışır?</a>
+          <button type="button" class="btn btn-outline-light" id="open-admin-btn">⚙️ Yönetim Paneli</button>
+          <a class="btn btn-primary" href="#ekle" id="nav-ekle">+ Eşya Ekle</a>
+        </nav>
+
+        <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Menüyü aç">☰</button>
+      </div>
+      <div class="mobile-drawer" id="mobile-drawer">
+        <a class="nav-link" href="#ilanlar">📦 İlanlar</a>
+        <a class="nav-link" href="#nasil-calisir">💡 Nasıl Çalışır?</a>
+        <a class="nav-link" href="#ekle">➕ Eşya Ekle</a>
+        <button type="button" class="btn btn-primary" id="open-admin-btn-mobile">⚙️ Yönetim Paneli</button>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="hero-inner">
+        <div>
+          <span class="hero-pill">🌱 Sıfır atık • Mahalle dayanışması</span>
+          <h1>Elindeki eşya, komşunun aradığı şey olabilir.</h1>
+          <p>Kullanmadığın eşyaları çöpe atma. Mahallendekilerle ücretsiz takas et, hem bütçeni hem de doğayı koru.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary btn-lg" href="#ilanlar">Eşyalara Göz At</a>
+            <a class="btn btn-outline-light btn-lg" href="#ekle">Ücretsiz İlan Ver</a>
+          </div>
+          <div class="hero-stats">
+            <div class="hero-stat"><strong id="hero-stat-active">0</strong><span>Aktif İlan</span></div>
+            <div class="hero-stat"><strong id="hero-stat-hood">0</strong><span>Mahalle</span></div>
+            <div class="hero-stat"><strong id="hero-stat-done">0</strong><span>Takas Edildi</span></div>
+            <div class="hero-stat"><strong id="hero-stat-offers">0</strong><span>Takas Teklifi</span></div>
+          </div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <svg class="hero-svg" viewBox="0 0 560 280">
+            <circle cx="465" cy="58" r="34" fill="#ffd166" opacity="0.95"/>
+            <ellipse cx="110" cy="64" rx="40" ry="16" fill="#fff" opacity="0.22"/>
+            <ellipse cx="265" cy="48" rx="48" ry="18" fill="#fff" opacity="0.18"/>
+            <rect x="20" y="148" width="96" height="132" rx="10" fill="#f7a072"/>
+            <polygon points="8,150 68,94 128,150" fill="#e0603b"/>
+            <rect x="52" y="210" width="32" height="70" rx="6" fill="#fff4dc"/>
+            <rect x="38" y="168" width="22" height="22" rx="4" fill="#fff4dc"/>
+            <rect x="76" y="168" width="22" height="22" rx="4" fill="#fff4dc"/>
+            <rect x="134" y="110" width="88" height="170" rx="10" fill="#ffd166"/>
+            <rect x="150" y="132" width="22" height="22" rx="4" fill="#fff4dc"/>
+            <rect x="184" y="132" width="22" height="22" rx="4" fill="#fff4dc"/>
+            <rect x="150" y="170" width="22" height="22" rx="4" fill="#fff4dc"/>
+            <rect x="184" y="170" width="22" height="22" rx="4" fill="#fff4dc"/>
+            <rect x="163" y="220" width="30" height="60" rx="5" fill="#1f2e42" opacity="0.2"/>
+            <rect x="242" y="158" width="110" height="122" rx="10" fill="#7bd3c1"/>
+            <polygon points="230,160 297,108 364,160" fill="#1f7a6f"/>
+            <rect x="283" y="216" width="28" height="64" rx="5" fill="#fff4dc"/>
+            <rect x="258" y="178" width="22" height="22" rx="4" fill="#fff4dc"/>
+            <rect x="314" y="178" width="22" height="22" rx="4" fill="#fff4dc"/>
+            <rect x="372" y="128" width="82" height="152" rx="10" fill="#ef8fa5"/>
+            <rect x="388" y="150" width="20" height="20" rx="4" fill="#fff4dc"/>
+            <rect x="418" y="150" width="20" height="20" rx="4" fill="#fff4dc"/>
+            <rect x="388" y="186" width="20" height="20" rx="4" fill="#fff4dc"/>
+            <rect x="418" y="186" width="20" height="20" rx="4" fill="#fff4dc"/>
+            <rect x="470" y="172" width="76" height="108" rx="10" fill="#9bb7ff"/>
+            <polygon points="462,174 508,132 554,174" fill="#4f6fd4"/>
+            <rect x="496" y="222" width="24" height="58" rx="4" fill="#fff4dc"/>
+            <circle cx="125" cy="252" r="24" fill="#1e8a7d"/>
+            <circle cx="362" cy="252" r="22" fill="#1e8a7d"/>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <main class="container">
+      <section id="ilanlar">
+        <div class="section-head">
+          <div>
+            <h2>Aktif Takas İlanları</h2>
+            <p>Yönetim panelinde "Aktif" olan tüm kayıtlar burada anlık olarak listelenir.</p>
+          </div>
+          <button type="button" class="btn btn-ghost" id="fav-filter-btn">❤️ Favorilerim (<span id="fav-count">0</span>)</button>
+        </div>
+
+        <div class="toolbar">
+          <div class="search-box">
+            <span class="search-ico" aria-hidden="true">🔍</span>
+            <input id="public-search" type="search" placeholder="Eşya, mahalle, komşu veya aranan eşya ara...">
+          </div>
+          <select id="public-sort" class="toolbar-select" aria-label="Sıralama">
+            <option value="newest">En Yeni</option>
+            <option value="oldest">En Eski</option>
+            <option value="alpha">A → Z</option>
+            <option value="hood">Mahalleye Göre</option>
+          </select>
+        </div>
+
+        <div class="chips" id="public-chips" role="group" aria-label="Kategoriler"></div>
+
+        <div class="items-grid" id="public-list" aria-live="polite"></div>
+        <div class="empty-state hidden" id="public-empty">
+          <span class="empty-ico">🎈</span>
+          Aramana uyan aktif ilan bulunamadı. Filtreleri sıfırlayabilir veya hemen yeni bir eşya ekleyebilirsin.
+        </div>
+      </section>
+
+      <section id="nasil-calisir" class="steps-grid">
+        <div class="step-card">
+          <div class="step-num">1</div>
+          <h3>Eşyanı Listele</h3>
+          <p>Evde kullanmadığın eşyanı 30 saniyede ekle, karşılığında ne istediğini yaz.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">2</div>
+          <h3>Teklif Gönder</h3>
+          <p>Beğendiğin ilana takas teklifi bırak; teklifler anında Yönetim Paneli'ne düşsün.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">3</div>
+          <h3>Yüz Yüze Takas Et</h3>
+          <p>Mahallende buluş, güvenle el değiştir ve yeni eşyanın tadını çıkar.</p>
+        </div>
+      </section>
+
+      <section id="ekle" class="add-card">
+        <div class="add-card-header">
+          <h2>Yeni Eşya Ekle</h2>
+          <p>Bilgileri doldur, eşyan hem ana sitede hem de Yönetim Paneli'nde anında yayınlansın.</p>
+        </div>
+        <form id="public-form" novalidate>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="pf-ad">Eşya Adı <span class="req">*</span></label>
+              <input id="pf-ad" name="ad" class="form-control" maxlength="60" placeholder="Örn. Bisiklet kaskı (M beden)">
+              <span class="field-error" id="err-pf-ad"></span>
+            </div>
+            <div class="form-group">
+              <label for="pf-kategori">Kategori <span class="req">*</span></label>
+              <select id="pf-kategori" name="kategori" class="form-control"></select>
+              <span class="field-error" id="err-pf-kategori"></span>
+            </div>
+            <div class="form-group">
+              <label for="pf-mahalle">Mahalle <span class="req">*</span></label>
+              <input id="pf-mahalle" name="mahalle" class="form-control" list="hood-suggestions" maxlength="40" placeholder="Örn. Moda / Kadıköy">
+              <span class="field-error" id="err-pf-mahalle"></span>
+            </div>
+            <div class="form-group">
+              <label for="pf-durumEsya">Eşya Durumu <span class="req">*</span></label>
+              <select id="pf-durumEsya" name="durumEsya" class="form-control">
+                <option value="Yeni">Yeni</option>
+                <option value="Sıfır Gibi">Sıfır Gibi</option>
+                <option value="İyi" selected>İyi</option>
+                <option value="Kullanılabilir">Kullanılabilir</option>
+              </select>
+              <span class="field-error"></span>
+            </div>
+            <div class="form-group">
+              <label for="pf-istek">Karşılığında Ne İstersin? <span class="req">*</span></label>
+              <input id="pf-istek" name="istek" class="form-control" maxlength="70" placeholder="Örn. 2 adet roman veya termos">
+              <span class="field-error" id="err-pf-istek"></span>
+            </div>
+            <div class="form-group">
+              <label for="pf-sahibi">Adın / İletişim Adı <span class="req">*</span></label>
+              <input id="pf-sahibi" name="sahibi" class="form-control" maxlength="40" placeholder="Örn. Ayşe Yılmaz">
+              <span class="field-error" id="err-pf-sahibi"></span>
+            </div>
+            <div class="form-group full">
+              <label for="pf-aciklama">Kısa Açıklama (İsteğe Bağlı)</label>
+              <textarea id="pf-aciklama" name="aciklama" class="form-control" rows="2" maxlength="200" placeholder="Eşyanın özellikleri, teslim noktası veya saat tercihin..."></textarea>
+            </div>
+          </div>
+          <div style="margin-top: 18px;">
+            <button type="submit" class="btn btn-teal btn-lg">🚀 Listeye Ekle</button>
+          </div>
+        </form>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div>
+          <strong style="font-family: Fredoka, sans-serif; font-size: 1.15rem; color: #fff;">🏘️ Mahalle Takas</strong>
+          <div style="font-size: 0.86rem; opacity: 0.78; margin-top: 4px;">Yerel veri kalıcılığı (localStorage) destekli profesyonel komşu takas platformu.</div>
+        </div>
+        <div class="footer-links">
+          <a href="#ilanlar">Aktif İlanlar</a>
+          <a href="#ekle">İlan Ekle</a>
+          <button type="button" id="footer-admin-btn">⚙️ Yönetim Paneli</button>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- =========================================================
+       VIEW 2: ADMIN PANEL (YÖNETİM PANELİ)
+       ========================================================= -->
+  <div id="admin-view" class="admin-shell hidden">
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <!-- Left Vertical Navigation Menu -->
+    <aside class="admin-sidebar" id="admin-sidebar">
+      <div class="sidebar-brand">
+        <span class="s-icon" aria-hidden="true">⚙️</span>
+        <div>
+          <strong>Yönetim Paneli</strong>
+          <small>Mahalle Takas Admin</small>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Yönetim menüsü">
+        <div class="sidebar-label">Ana Menü</div>
+        <button type="button" class="sidebar-btn active" data-tab="dashboard">
+          <span class="sb-left">📊 Dashboard</span>
+        </button>
+        <button type="button" class="sidebar-btn" data-tab="items">
+          <span class="sb-left">📦 Kayıt Listesi</span>
+          <span class="sb-badge" id="sb-total-count">0</span>
+        </button>
+        <button type="button" class="sidebar-btn" data-tab="form">
+          <span class="sb-left">➕ Kayıt Ekle / Düzenle</span>
+        </button>
+
+        <div class="sidebar-label">Etkileşim</div>
+        <button type="button" class="sidebar-btn" data-tab="offers">
+          <span class="sb-left">🤝 Takas Teklifleri</span>
+          <span class="sb-badge hot" id="sb-offer-count">0</span>
+        </button>
+
+        <div class="sidebar-label">Araçlar</div>
+        <button type="button" class="sidebar-btn" id="btn-export-csv">
+          <span class="sb-left">📥 CSV Dışa Aktar</span>
+        </button>
+        <button type="button" class="sidebar-btn" id="btn-export-json">
+          <span class="sb-left">💾 JSON Yedek Al</span>
+        </button>
+        <button type="button" class="sidebar-btn" id="btn-reset-demo">
+          <span class="sb-left">🔄 Demo Verileri Sıfırla</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button type="button" class="btn-back-site" id="back-to-site-btn">
+          ← Ana Siteye Dön
+        </button>
+      </div>
+    </aside>
+
+    <!-- Admin Main Content -->
+    <div class="admin-main">
+      <header class="admin-topbar">
+        <div class="topbar-left">
+          <button type="button" class="sidebar-toggle" id="sidebar-toggle" aria-label="Menüyü aç/kapat">☰</button>
+          <h1 id="admin-page-title">Dashboard — Genel Bakış</h1>
+        </div>
+        <div class="topbar-right">
+          <button type="button" class="btn-cancel-admin" id="topbar-back-site">🌐 Ana Siteye Dön</button>
+          <button type="button" class="btn-save-admin" id="topbar-new-record">+ Yeni Kayıt</button>
+        </div>
+      </header>
+
+      <div class="admin-content">
+
+        <!-- TAB 1: DASHBOARD -->
+        <section id="tab-dashboard">
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <div>
+                <div class="kpi-label">Toplam Kayıt Sayısı</div>
+                <div class="kpi-val" id="kpi-total">0</div>
+                <div class="kpi-sub">localStorage üzerinde kayıtlı</div>
+              </div>
+              <div class="kpi-icon" style="background:#e0f2fe;color:#0284c7;">📦</div>
+            </div>
+            <div class="kpi-card">
+              <div>
+                <div class="kpi-label">Aktif İlanlar</div>
+                <div class="kpi-val" id="kpi-active">0</div>
+                <div class="kpi-sub">Ana sitede görünür</div>
+              </div>
+              <div class="kpi-icon" style="background:#dcfce7;color:#16a34a;">✅</div>
+            </div>
+            <div class="kpi-card">
+              <div>
+                <div class="kpi-label">Pasif / Takas Edildi</div>
+                <div class="kpi-val" id="kpi-inactive">0</div>
+                <div class="kpi-sub" id="kpi-inactive-sub">0 pasif · 0 tamamlandı</div>
+              </div>
+              <div class="kpi-icon" style="background:#fef3c7;color:#d97706;">⏸️</div>
+            </div>
+            <div class="kpi-card">
+              <div>
+                <div class="kpi-label">Takas Teklifleri</div>
+                <div class="kpi-val" id="kpi-offers">0</div>
+                <div class="kpi-sub" id="kpi-offers-sub">0 onay bekliyor</div>
+              </div>
+              <div class="kpi-icon" style="background:#fee2e2;color:#dc2626;">🤝</div>
+            </div>
+          </div>
+
+          <div class="panel-grid">
+            <div class="admin-card" style="margin-bottom:0;">
+              <div class="admin-card-header">
+                <h3>Kategori Dağılımı</h3>
+                <span style="font-size:0.8rem;color:#64748b;" id="cat-count-label">0 kategori</span>
+              </div>
+              <div class="chart-wrap">
+                <canvas id="chart-categories"></canvas>
+              </div>
+            </div>
+            <div class="admin-card" style="margin-bottom:0;">
+              <div class="admin-card-header">
+                <h3>Yayın Durumu Özeti</h3>
+              </div>
+              <div class="chart-wrap">
+                <canvas id="chart-status"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <div class="admin-card" style="margin-top:20px;">
+            <div class="admin-card-header">
+              <h3>Son Eklenen Kayıtlar</h3>
+              <button type="button" class="btn-admin-sm btn-edit" id="dash-view-all-btn">Tümünü Gör →</button>
+            </div>
+            <div class="recent-list" id="recent-records-list"></div>
+          </div>
+        </section>
+
+        <!-- TAB 2: READ (DATA TABLE) -->
+        <section id="tab-items" class="hidden">
+          <div class="admin-card">
+            <div class="admin-card-header">
+              <div>
+                <h2>Tüm Kayıtlar (<span id="table-filtered-count">0</span>)</h2>
+                <span style="font-size:0.82rem;color:#64748b;">Tabloda arama yapabilir, filtreleyebilir, düzenleyebilir veya silebilirsiniz.</span>
+              </div>
+              <button type="button" class="btn-save-admin" id="table-new-btn">+ Yeni Kayıt Ekle</button>
+            </div>
+
+            <div class="table-toolbar">
+              <input type="search" id="admin-search" class="admin-input table-search" placeholder="🔍 ID, eşya adı, mahalle, sahip veya istek ara...">
+              <select id="admin-filter-cat" class="admin-select table-filter" aria-label="Kategori filtresi">
+                <option value="Hepsi">Tüm Kategoriler</option>
+              </select>
+              <select id="admin-filter-status" class="admin-select table-filter" aria-label="Durum filtresi">
+                <option value="Hepsi">Tüm Durumlar</option>
+                <option value="Aktif">Aktif</option>
+                <option value="Pasif">Pasif</option>
+                <option value="Takas Edildi">Takas Edildi</option>
+              </select>
+            </div>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Eşya Adı</th>
+                    <th>Kategori</th>
+                    <th>Mahalle</th>
+                    <th>Karşılığında</th>
+                    <th>Sahibi</th>
+                    <th>Eşya Durumu</th>
+                    <th>Yayın Durumu</th>
+                    <th>Tarih</th>
+                    <th>İşlemler</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-table-body"></tbody>
+              </table>
+            </div>
+            <div class="empty-state hidden" id="admin-table-empty" style="margin-top:14px;">
+              Arama kriterlerine uyan kayıt bulunamadı.
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 3: CREATE / UPDATE FORM -->
+        <section id="tab-form" class="hidden">
+          <div class="admin-card">
+            <div class="admin-card-header">
+              <h2 id="admin-form-title">Yeni Kayıt Ekle</h2>
+            </div>
+
+            <div id="edit-banner" class="edit-banner hidden">
+              <span>✏️ Düzenleme modu aktif: <strong id="edit-banner-text"></strong></span>
+              <button type="button" class="btn-cancel-admin" id="cancel-edit-top">İptal Et</button>
+            </div>
+
+            <form id="admin-form" novalidate>
+              <input type="hidden" id="af-id">
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="af-ad">1. Eşya Adı <span class="req">*</span></label>
+                  <input id="af-ad" class="admin-input" maxlength="60" placeholder="Örn. Kamp Çadırı (3 Kişilik)">
+                  <span class="field-error" id="err-af-ad"></span>
+                </div>
+                <div class="form-group">
+                  <label for="af-kategori">2. Kategori <span class="req">*</span></label>
+                  <select id="af-kategori" class="admin-select"></select>
+                  <span class="field-error" id="err-af-kategori"></span>
+                </div>
+                <div class="form-group">
+                  <label for="af-mahalle">3. Mahalle <span class="req">*</span></label>
+                  <input id="af-mahalle" class="admin-input" list="hood-suggestions" maxlength="40" placeholder="Örn. Moda / Kadıköy">
+                  <span class="field-error" id="err-af-mahalle"></span>
+                </div>
+                <div class="form-group">
+                  <label for="af-istek">4. Karşılığında İstenen <span class="req">*</span></label>
+                  <input id="af-istek" class="admin-input" maxlength="70" placeholder="Örn. Masa tenisi seti">
+                  <span class="field-error" id="err-af-istek"></span>
+                </div>
+                <div class="form-group">
+                  <label for="af-sahibi">5. Sahibi (Komşu Adı) <span class="req">*</span></label>
+                  <input id="af-sahibi" class="admin-input" maxlength="40" placeholder="Örn. Mehmet Kaya">
+                  <span class="field-error" id="err-af-sahibi"></span>
+                </div>
+                <div class="form-group">
+                  <label for="af-durumEsya">6. Eşya Durumu <span class="req">*</span></label>
+                  <select id="af-durumEsya" class="admin-select">
+                    <option value="Yeni">Yeni</option>
+                    <option value="Sıfır Gibi">Sıfır Gibi</option>
+                    <option value="İyi">İyi</option>
+                    <option value="Kullanılabilir">Kullanılabilir</option>
+                  </select>
+                  <span class="field-error"></span>
+                </div>
+                <div class="form-group">
+                  <label for="af-durum">7. Yayın Durumu <span class="req">*</span></label>
+                  <select id="af-durum" class="admin-select">
+                    <option value="Aktif">Aktif (Ana sitede görünür)</option>
+                    <option value="Pasif">Pasif (Sadece panelde görünür)</option>
+                    <option value="Takas Edildi">Takas Edildi</option>
+                  </select>
+                  <span class="field-error"></span>
+                </div>
+                <div class="form-group">
+                  <label for="af-tarih">8. Kayıt Tarihi <span class="req">*</span></label>
+                  <input id="af-tarih" type="date" class="admin-input">
+                  <span class="field-error"></span>
+                </div>
+                <div class="form-group full">
+                  <label for="af-aciklama">Açıklama / Teslimat Notu (İsteğe Bağlı)</label>
+                  <textarea id="af-aciklama" class="admin-textarea" rows="3" maxlength="220" placeholder="Eşya hakkında detaylı bilgi..."></textarea>
+                </div>
+              </div>
+
+              <div style="display:flex;gap:12px;margin-top:20px;flex-wrap:wrap;">
+                <button type="submit" class="btn-save-admin" id="admin-submit-btn">💾 Kaydı Ekle</button>
+                <button type="button" class="btn-cancel-admin" id="admin-reset-btn">Formu Temizle</button>
+              </div>
+            </form>
+          </div>
+        </section>
+
+        <!-- TAB 4: SWAP OFFERS -->
+        <section id="tab-offers" class="hidden">
+          <div class="admin-card">
+            <div class="admin-card-header">
+              <div>
+                <h2>Gelen Takas Teklifleri (<span id="offers-total-label">0</span>)</h2>
+                <span style="font-size:0.82rem;color:#64748b;">Ana sitedeki "Takas Teklif Et" butonu ile gönderilen tüm teklifler.</span>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Teklif ID</th>
+                    <th>İlgilenilen İlan</th>
+                    <th>Teklif Veren</th>
+                    <th>Önerilen Eşya / Not</th>
+                    <th>Tarih</th>
+                    <th>Durum</th>
+                    <th>İşlemler</th>
+                  </tr>
+                </thead>
+                <tbody id="offers-table-body"></tbody>
+              </table>
+            </div>
+            <div class="empty-state hidden" id="offers-empty" style="margin-top:14px;">
+              Henüz takas teklifi yok. Ana siteden bir ilana teklif göndererek test edebilirsiniz.
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Shared Datalist -->
+  <datalist id="hood-suggestions">
+    <option value="Moda / Kadıköy"></option>
+    <option value="Beşiktaş / Sinanpaşa"></option>
+    <option value="Bahçelievler / Çankaya"></option>
+    <option value="Alsancak / Konak"></option>
+    <option value="Talas / Kayseri"></option>
+    <option value="Nilüfer / Özlüce"></option>
+    <option value="Göztepe / Kadıköy"></option>
+    <option value="Karşıyaka / Bostanlı"></option>
+  </datalist>
+
+  <!-- MODAL: SWAP OFFER -->
+  <div id="offer-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="offer-modal-title">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="offer-modal-title">🤝 Takas Teklif Et</h3>
+        <button type="button" class="modal-close" data-close="offer-modal" aria-label="Kapat">✕</button>
+      </div>
+      <div id="offer-item-preview" style="background:var(--bg);padding:12px 14px;border-radius:12px;margin-bottom:14px;font-size:0.92rem;"></div>
+      <form id="offer-form" novalidate>
+        <input type="hidden" id="of-item-id">
+        <div class="form-group" style="margin-bottom:12px;">
+          <label for="of-sender">Adın <span class="req">*</span></label>
+          <input id="of-sender" class="form-control" maxlength="40" placeholder="Örn. Deniz Akın">
+          <span class="field-error" id="err-of-sender"></span>
+        </div>
+        <div class="form-group" style="margin-bottom:12px;">
+          <label for="of-offered">Karşılığında Ne Teklif Ediyorsun? <span class="req">*</span></label>
+          <input id="of-offered" class="form-control" maxlength="80" placeholder="Örn. Hiç kullanılmamış çelik termos">
+          <span class="field-error" id="err-of-offered"></span>
+        </div>
+        <div class="form-group">
+          <label for="of-note">Mesajın (İsteğe Bağlı)</label>
+          <textarea id="of-note" class="form-control" rows="2" maxlength="160" placeholder="Örn. Hafta sonu parkta buluşabiliriz."></textarea>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn-cancel-admin" data-close="offer-modal">Vazgeç</button>
+          <button type="submit" class="btn btn-teal">Teklifi Gönder</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: ITEM DETAIL -->
+  <div id="detail-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="detail-modal-title">İlan Detayı</h3>
+        <button type="button" class="modal-close" data-close="detail-modal" aria-label="Kapat">✕</button>
+      </div>
+      <div id="detail-modal-body"></div>
+      <div class="modal-actions">
+        <button type="button" class="btn-cancel-admin" data-close="detail-modal">Kapat</button>
+        <button type="button" class="btn btn-teal" id="detail-offer-btn">🤝 Takas Teklif Et</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: DELETE CONFIRMATION -->
+  <div id="delete-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="delete-modal-title">
+    <div class="modal-box" style="max-width:430px;">
+      <div class="modal-head">
+        <h3 id="delete-modal-title">🗑️ Silme Onayı</h3>
+        <button type="button" class="modal-close" data-close="delete-modal" aria-label="Kapat">✕</button>
+      </div>
+      <p style="margin:0 0 10px;color:#475569;font-size:0.95rem;">Aşağıdaki kaydı silmek istediğinizden emin misiniz?</p>
+      <div class="danger-note" id="delete-target-info"></div>
+      <p style="margin:0;font-size:0.84rem;color:#64748b;">Bu işlem kaydı hem yönetim panelinden hem de web sitesinden kalıcı olarak kaldırır.</p>
+      <div class="modal-actions">
+        <button type="button" class="btn-cancel-admin" data-close="delete-modal">İptal</button>
+        <button type="button" class="btn-admin-sm btn-delete" style="padding:10px 18px;font-size:0.92rem;" id="confirm-delete-btn">Evet, Kalıcı Olarak Sil</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: RESET DEMO DATA CONFIRMATION -->
+  <div id="reset-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-box" style="max-width:430px;">
+      <div class="modal-head">
+        <h3>🔄 Varsayılan Verilere Dön</h3>
+        <button type="button" class="modal-close" data-close="reset-modal" aria-label="Kapat">✕</button>
+      </div>
+      <p style="margin:0 0 12px;color:#475569;font-size:0.94rem;">Mevcut tüm kayıtlar silinecek ve başlangıç örnek verileri yeniden yüklenecektir. Devam etmek istiyor musunuz?</p>
+      <div class="modal-actions">
+        <button type="button" class="btn-cancel-admin" data-close="reset-modal">İptal</button>
+        <button type="button" class="btn-save-admin" style="background:var(--coral);" id="confirm-reset-btn">Evet, Sıfırla</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>if (!window.location.hash) window.location.hash = "#/admin";</script>
+  <script src="script.js"></script>
+</body>
+</html>
